@@ -1,20 +1,26 @@
 from fastapi import FastAPI, HTTPException
 from db import get_all_favorites, add_favorite, remove_favorite
-from schemas import FavoriteIn, FavoriteOut
+from schemas import FavoriteIn, FavoriteOut, PokemonCard
+from api import pokemon_search, pokemon_card_lookup, pokemon_cards
 
 app = FastAPI()
 
 
+@app.get("/cards/random")
+async def random_cards() -> list[PokemonCard]:
+    return pokemon_cards()
+
+
 # Search for card name
 @app.get("/cards")
-async def search_cards(q: str | None):
-    return None
+async def search_cards(q: str | None) -> list[PokemonCard] | None:
+    return pokemon_search(q)
 
 
 # Get card for specific id
 @app.get("/cards/{card_id}")
-async def search_by_card_id():
-    return None
+async def search_by_card_id(card_id: str) -> PokemonCard:
+    return pokemon_card_lookup(card_id)
 
 
 # get favorites page

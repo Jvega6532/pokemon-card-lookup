@@ -7,3 +7,11 @@ class FavoriteIn(BaseModel):
 
 class FavoriteOut(FavoriteIn):
     id: int
+
+
+class PokemonCard(BaseModel):
+    card_id: str
+    pokemon_name: str
+    production_total: int
+    small_image: str
+    large_image: str
