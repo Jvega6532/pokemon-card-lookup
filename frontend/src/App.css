@@ -3,25 +3,16 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+  background-color: #e0b2b2;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
+
 
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -33,10 +24,104 @@
   }
 }
 
+footer {
+  font-style: italic;
+  color: grey;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #CC0000;
+}
+
+ul li {
+  float: left;
+}
+
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #111111;
+}
+
+h1 {
+  color: white;
+
+}
+
+.header-head {
+  font-style: italic;
+}
+
+
+
+.page-head {
+  color: #FFDE00;
+  font-style: italic;
+}
+
+.loading {
+  color: red;
+}
+
+.pokemon-name {
+  color: #B3A125;
+}
+
+.input-field {
+  background-color: #ffffff;
+  color: black;
+}
+
+.card-grid img:hover {
+  transform: scale(1.5);
+  /* Slight zoom on hover */
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.nav {
+  margin: 10px;
+}
+
 .card {
   padding: 2em;
 }
 
 .read-the-docs {
   color: #888;
+}
+
+.card-grid {
+  width: 100%;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 2fr));
+  gap: 16px;
+  padding: 20px;
+
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
 }

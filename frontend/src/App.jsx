@@ -7,7 +7,7 @@ function App() {
     <>
       <header>
         <h1>Pokemon Card Lookup</h1>
-        <nav>
+        <nav className='nav'>
           <ul>
             <li><Link to="/">Home</Link></li>
             <li><Link to="/cards/:cardId">Card Details</Link></li>
@@ -19,7 +19,7 @@ function App() {
       </main>
 
       <footer>
-        Footer
+        Application created by Jamir Vega
       </footer>
     </>
   )

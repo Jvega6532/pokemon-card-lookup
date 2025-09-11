@@ -1,7 +1,7 @@
 import requests
 from schemas import PokemonCard
 
-api_key = "4746c22d-6026-4ee7-bf78-df375ea408a1"
+api_key = "8292acc6-330a-4cb9-beb4-6c9969fb2391"
 base_url = "https://api.pokemontcg.io/v2/cards"
 headers = {"X-Api-Key": api_key}
 
@@ -22,7 +22,7 @@ def pokemon_card_lookup(card_id):
 
 def pokemon_cards():
     search_results = []
-    url = f"{base_url}?page=2&pageSize=5"
+    url = f"{base_url}?page=1&pageSize=12"
     response = requests.get(url, headers=headers)
     data = response.json()["data"]
     if response.status_code == 200:

@@ -45,3 +45,19 @@ def remove_favorite(card_id: str) -> bool:
         db.delete(entry)
         db.commit()
     return True
+
+
+def get_all_favorites_for_card_id(card_id: str) -> list[FavoriteOut] | None:
+    with SessionLocal() as db:
+        db_pokemon_favorites = []
+        stmt = select(DBFavorite).where(DBFavorite.card_id == card_id)
+        db_entries = db.scalars(stmt).all()
+        for db_entry in db_entries:
+            db_pokemon_favorites.append(
+                FavoriteOut(
+                    id=db_entry.id,
+                    card_id=db_entry.card_id,
+                )
+            )
+
+    return db_pokemon_favorites
