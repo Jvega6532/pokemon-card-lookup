@@ -2,17 +2,31 @@ from fastapi import FastAPI, HTTPException
 from db import get_all_favorites, add_favorite, remove_favorite
 from schemas import FavoriteIn, FavoriteOut, PokemonCard
 from api import pokemon_search, pokemon_card_lookup, pokemon_cards
+from fastapi.middleware.cors import CORSMiddleware
+
 
 app = FastAPI()
 
+origins = [
+    "http://localhost:3000",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 @app.get("/cards/random")
-async def random_cards() -> list[PokemonCard]:
+async def random_cards():
     return pokemon_cards()
 
 
 # Search for card name
-@app.get("/cards")
+@app.get("/cards/{q}")
 async def search_cards(q: str | None) -> list[PokemonCard] | None:
     return pokemon_search(q)
 
@@ -30,7 +44,7 @@ async def get_favorites():
 
 
 # post to favorites db
-@app.post("/favorites")
+@app.post("/favorites/create")
 async def create_favorite(entry: FavoriteIn):
     return add_favorite(entry)
 
