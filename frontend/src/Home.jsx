@@ -52,7 +52,9 @@ function Home() {
 
     return (
         <>
-            <h1 className='page-head'>Start Your Journey</h1>
+            <div >
+                <h1 className='page-head'>Start Your Journey</h1>
+            </div>
             <input
                 className='input-field'
                 type="text"

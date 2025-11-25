@@ -84,7 +84,6 @@ h1 {
 
 .card-grid img:hover {
   transform: scale(1.5);
-  /* Slight zoom on hover */
   transition: transform 0.3s ease;
   cursor: pointer;
 }
